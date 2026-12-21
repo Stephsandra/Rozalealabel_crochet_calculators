@@ -98,3 +98,11 @@
     height: 50px;
     margin: 0 auto 20px;
     }
+    #main-logo {
+    display: block;
+    width: 250px;
+    height: auto;
+    object-position: center;
+    border-radius: 20px;
+    margin: 0 auto 20px;
+    }
