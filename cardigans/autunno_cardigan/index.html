@@ -4,8 +4,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <img
+      src="../../images/branding/logo.jpeg"
+      alt="Rozalealabel crochet"
+      id="brand-logo"
+    >
 
-  <title>Basketweave Cardigan | Stitch Calculator</title>
+  <title>Autunno Cardigan | Stitch Calculator</title>
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -27,33 +32,30 @@
          HEADER
     ========================================= -->
 
-    <header class="hero">
-      <div class="brand">
 
-        <img
-          src="logo.jpg"
-          alt="Brand logo"
-          id="logo"
-        >
+<header class="hero">
 
-        <div>
-          <span class="eyebrow">MADE TO FIT YOU</span>
+  <div class="brand">
 
-          <h1>
-            Cardigan stitch calculator<span class="dot">.</span>
-          </h1>
+    <img
+      src="../../images/branding/items_photos/autunno_cardigan.jpeg"
+      alt="Autunno cardigan"
+      id="logo"
+    >
 
-          <p>
-            Your perfect basketweave fit starts here.
-            Measure, calculate, and crochet with confidence.
-          </p>
-        </div>
-      </div>
+    <div class="brand-text">
 
-      <div class="pill">
-        ✿ Basketweave · 6-stitch clusters
-      </div>
-    </header>
+      <h1>
+        Autunno cardigan - Stitch calculator
+      </h1>
+
+    </div>
+
+  </div>
+
+</header>
+
+
 
     <main>
 
@@ -67,8 +69,8 @@
           <h2>Let's find your fit</h2>
 
           <p>
-            Enter your blocked swatch and body measurements.
-            Your results stay on your device.
+            Enter your blocked gauge swatch and body measurements.
+            You can download your results for reference.
           </p>
         </div>
 
@@ -127,7 +129,7 @@
                 type="number"
                 min="0.01"
                 step="any"
-                value="9.5"
+                value="10"
                 required
               >
             </label>
@@ -140,7 +142,7 @@
                 type="number"
                 min="0.01"
                 step="any"
-                value="9"
+                value="10"
                 required
               >
             </label>
@@ -156,11 +158,11 @@
             <span class="badge">02</span>
 
             <div>
-              <h3>Body &amp; sleeve measurements</h3>
+              <h3>Measurements</h3>
 
               <p>
                 Enter raw measurements.
-                We calculate A–E and apply the ease for you.
+                We calculate A–E and apply the ease on step 3.
               </p>
             </div>
           </div>
@@ -170,7 +172,7 @@
             <!-- Measure A: Shoulders -->
 
             <label>
-              Shoulder circumference <span class="unit">cm</span>
+              Measure A: Shoulder circumference <span class="unit">cm</span>
 
               <input
                 name="shoulders"
@@ -181,13 +183,13 @@
                 required
               >
 
-              <small>A · Around the shoulders</small>
+              <small>Around the shoulders</small>
             </label>
 
             <!-- Optional Chest Measurement -->
 
             <label>
-              Chest circumference <span class="unit">cm</span>
+              Measure A (optional): Chest circumference <span class="unit">cm</span>
               <em>optional</em>
 
               <input
@@ -199,14 +201,14 @@
               >
 
               <small>
-                Used instead when wider than shoulders
+                Used instead when chest  wider than shoulders
               </small>
             </label>
 
             <!-- Measure B: Cardigan Length -->
 
             <label>
-              Desired cardigan length <span class="unit">cm</span>
+              Measure B: Desired cardigan length <span class="unit">cm</span>
 
               <input
                 name="cardigan_length"
@@ -218,14 +220,14 @@
               >
 
               <small>
-                B · Shoulder to hem, minus 9 cm
+                Shoulder to hem, minus 9 cm
               </small>
             </label>
 
             <!-- Measure C: Upper Arm -->
 
             <label>
-              Upper arm circumference <span class="unit">cm</span>
+              Measure C: Upper arm circumference <span class="unit">cm</span>
 
               <input
                 name="arm"
@@ -236,13 +238,13 @@
                 required
               >
 
-              <small>C · Widest point</small>
+              <small>Widest point of your arm</small>
             </label>
 
             <!-- Measure D: Sleeve Length -->
 
             <label>
-              Underarm to wrist <span class="unit">cm</span>
+              Measure D: Underarm to wrist <span class="unit">cm</span>
 
               <input
                 name="sleeve_length"
@@ -254,7 +256,7 @@
               >
 
               <small>
-                D · Optional sleeve shortening below
+                Optional sleeve shortening below
               </small>
             </label>
 
@@ -273,7 +275,7 @@
               >
 
               <small>
-                E · Add neckline ease below
+                Add neckline ease below
               </small>
             </label>
 
@@ -292,7 +294,7 @@
 
               <p>
                 Adjust the ease and shaping to suit
-                your preferred silhouette.
+                your preferred fit.
               </p>
             </div>
           </div>
@@ -313,7 +315,7 @@
               >
 
               <small>
-                6 cm relaxed; more for oversized
+                6cm for a relaxed fit, more for oversized, less for fitted.
               </small>
             </label>
 
@@ -331,7 +333,7 @@
               >
 
               <small>
-                ~8 cm classic, 15+ cm balloon
+                15+ cm for a balloon sleeve, 6-8 cm for a classic sleeve.
               </small>
             </label>
 
@@ -349,14 +351,14 @@
               >
 
               <small>
-                Typically 4–8 cm
+                Typically 4-8 cm. The higher the ease, the wider the neckline.
               </small>
             </label>
 
             <!-- Sleeve Length Adjustment -->
 
             <label>
-              Sleeve length reduction <span class="unit">cm</span>
+              Sleeve length reduction for ribbing <span class="unit">cm</span>
 
               <input
                 name="sleeve_adjust"
@@ -367,31 +369,43 @@
               >
 
               <small>
-                0 for balloon; 3–4 cm for classic.
+                0 for a balloon sleeve, 4-6 cm for classic sleeve.
                 8 cm ribbing added separately.
               </small>
             </label>
 
-            <!-- Body Stretch Adjustment -->
-
+            <!-- Body Stretch Adjustment -->           
             <label>
-              Body panel stretch adjustment <span>%</span>
+              Calibration panel rows
 
               <input
-                name="body_stretch_pct"
+                name="panel_rows"
                 type="number"
-                min="0"
-                max="99.99"
-                step="any"
-                value="0"
+                min="1"
+                step="1"
+                value="50"
                 required
               >
 
               <small>
-                Set to 0% to calculate directly from your
-                blocked gauge swatch. Increase only if you
-                have measured additional garment stretch.
-                Applies to body rows, not sleeves.
+                Number of rows in your measured finished panel.
+              </small>
+            </label>
+
+            <label>
+              Calibration panel height <span class="unit">cm</span>
+
+              <input
+                name="panel_height"
+                type="number"
+                min="0.01"
+                step="any"
+                value="39"
+                required
+              >
+
+              <small>
+                Blocked height of the same finished panel.
               </small>
             </label>
 
@@ -410,7 +424,7 @@
               >
 
               <small>
-                Last 15 rows by default
+                Last 15 rows (~ 9cm) by default. The more rows, the deeper the neckline.
               </small>
             </label>
 
@@ -434,7 +448,7 @@
             id="status"
             role="status"
             aria-live="polite">
-            Loading Python calculator…
+            Loading calculator…
           </span>
 
         </div>
@@ -460,7 +474,13 @@
               YOUR CUSTOM PATTERN NUMBERS
             </span>
 
-            <h2>Ready, set, crochet ✿</h2>
+            <h2>Ready, set, crochet 
+              <img
+                src="../../images/branding/logo_rose.png"
+                alt="Rozalealabel crochet flower"
+                id="brand-rose"
+                >
+            </h2>
           </div>
 
           <button
@@ -505,12 +525,7 @@
             Row numbers refer to the full panel,
             starting at the bottom.
 
-            Shape the neckline edge on each front panel,
-            mirrored left/right.
-
-            Stitch-level decreases may interrupt a
-            6-stitch basketweave cluster; follow the
-            pattern's shaping technique.
+            Shape the neckline edge on each front panel.
           </p>
 
         </div>
@@ -519,7 +534,7 @@
 
         <div class="card">
 
-          <h3>Before you begin</h3>
+          <h3>Additional Pattern Notes</h3>
 
           <ul id="notes"></ul>
 
@@ -534,7 +549,7 @@
     ========================================= -->
 
     <footer>
-      Handmade with care ♥ · Your measurements
+      Thank you ♥ · Your measurements
       are processed locally in your browser.
     </footer>
 
