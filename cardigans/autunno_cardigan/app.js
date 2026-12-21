@@ -261,7 +261,6 @@ function render(r) {
     document.querySelector('#notes').innerHTML = [
         ...gaugeNotes,
         ...r.notes,
-        `Body reference: ${m.reference}. All row and chain counts are estimates based on your gauge.`
     ].map(note => `<li>${note}</li>`).join('');
 }
 
