@@ -54,7 +54,6 @@ def calculate(data):
     if min(a, b, c, sleeve_working, e) <= 0:
         raise ValueError('Adjusted measurements must be greater than zero')
 
-    # No finished-panel calibration or stretch correction is applied.
     stitch_per_cm = SWATCH_STITCHES / d['swatch_width']
     row_per_cm = SWATCH_ROWS / d['swatch_height']
 
@@ -126,8 +125,8 @@ def calculate(data):
             'raw_end_stitches': raw_end, 'end_rounding': 'down to multiple of 6',
         },
         'notes': [
-            'Rows are calculated directly from your blocked 18-stitch × 10-row gauge, without stretch correction.',
-            'Panel rows are rounded to the nearest 5-row repeat. Verify the repeat against the written pattern.',
+            'Rows and stitchesare calculated from your blocked 18-stitch × 10-row gauge',
+            'Panel rows are rounded to the nearest 5-row repeat and 6-stitch repeat to ensure a consistent basketweave pattern.',
             'For any questions or if you get stuck, contact me on Instagram/TikTok @rozalealabel_crochet or by email at info@rozalealabel.com.',
         ],
     }

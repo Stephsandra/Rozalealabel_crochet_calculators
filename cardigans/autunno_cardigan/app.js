@@ -130,19 +130,19 @@ result_json
 // --------------------------------------------------
 function render(r) {
   const descriptions = {
-    A: 'Body half-width',
-    B: 'Body length',
-    C: 'Sleeve half-width',
-    D: 'Sleeve length',
-    E: 'Neck half-width'
+    A: 'Cardigan width shoulder to shoulder',
+    B: 'Cardigan length (without ribbing)',
+    C: 'Sleeves half-width',
+    D: 'Sleeve length (without ribbing)',
+    E: 'Cardigan neck opening'
   };
 
   document.querySelector('#measurements').innerHTML =
     ['A', 'B', 'C', 'D', 'E'].map(key => `
       <div class="measure">
-        <span>Measure ${key}</span>
+        <span class="measure-label">Measure ${key}</span>
         <strong>${display(r.measurements[key])}</strong>
-        <span>${descriptions[key]}</span>
+        <span class="measure-description">${descriptions[key]}</span>
       </div>
     `).join('');
 
@@ -156,22 +156,22 @@ function render(r) {
     <div class="count">
       <b>${title}</b>
       <strong>${count.foundation_chains} chains</strong>
-      <span>${count.pattern_stitches} stitches · ${count.clusters} clusters</span>
-      <span class="rounding-note"> ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}</span>
-      <span>${count.rows} rows · ${count.rows/5} clusters</span>
-      <span class="rounding-note"> ${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}</span>
+      <span class="count-detail">${count.pattern_stitches} stitches · ${count.rows} rows</span>
+      <span class="count-detail">${count.clusters} x ${count.rows / 5} clusters</span>
+      <span class="rounding-note">Stitches ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding).toLowerCase()}</span>
+      <span class="rounding-note">Rows ${roundedFrom(count.raw_rows, count.rows, count.row_rounding).toLowerCase()}</span>
     </div>
   `).join('');
 
   const n = r.neckline;
   document.querySelector('#neck-summary').textContent =
-    `Start with ${n.start_stitches} stitches and finish with ${n.end_stitches} ` +
-    `stitches (${n.end_clusters} clusters). Decrease ${n.total_decreases} ` +
+    `Start with ${n.start_stitches} stitches (${n.start_stitches/6} clusters) and finish with ${n.end_stitches} ` +
+    `stitches (${n.end_clusters} clusters). Decrease by ${n.total_decreases} ` +
     `stitches over the final ${n.decrease_rows} rows, starting at panel row ${n.start_row}. ` +
     `${roundedFrom(n.raw_end_stitches, n.end_stitches, n.end_rounding)} ending stitches.`;
 
   document.querySelector('#schedule').innerHTML = n.per_row.map((value, index) => `
-    <span>Row ${n.start_row + index}: ${value} decrease(s) - fpdc2tog/bpdc2tog ${value} time(s)</span>
+    <span>Row ${n.start_row + index}: ${value} decrease(s) - fpdc2tog/bpdc2tog last or first ${value*2} stitches</span>
   `).join('');
 
   // Notes are plain text, not HTML, so contact details cannot inject markup.
@@ -197,7 +197,6 @@ document.querySelector('#download').addEventListener('click', () => {
     '',
     `Units displayed: ${unit}`,
     `Gauge: 18 stitches x 10 rows across ${display(18 / r.gauge.stitches_per_cm)} x ${display(10 / r.gauge.rows_per_cm)}`,
-    'No stretch or finished-panel correction applied.',
     '',
     ...['A', 'B', 'C', 'D', 'E'].map(key =>
       `Measure ${key}: ${display(r.measurements[key])}`
@@ -233,7 +232,7 @@ document.querySelector('#download').addEventListener('click', () => {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'autunno-stitch-summary.txt';
+  link.download = 'autunno-cardigan-stitchcount-summary.txt';
   document.body.append(link);
   link.click();
   link.remove();
