@@ -58,16 +58,22 @@ def calculate(data):
     stitch_per_cm = SWATCH_STITCHES / d['swatch_width']
     row_per_cm = SWATCH_ROWS / d['swatch_height']
 
-    back = nearest_multiple(a * stitch_per_cm, CLUSTER_STITCHES)
-    front = down_multiple(back / 2, CLUSTER_STITCHES)
-    sleeve = nearest_multiple(2 * c * stitch_per_cm, CLUSTER_STITCHES)
-    body_rows = nearest_multiple(b * row_per_cm, ROW_REPEAT)
-    sleeve_rows = nearest_multiple(sleeve_working * row_per_cm, ROW_REPEAT)
+    raw_back = a * stitch_per_cm
+    back = nearest_multiple(raw_back, CLUSTER_STITCHES)
+    raw_front = back / 2
+    front = down_multiple(raw_front, CLUSTER_STITCHES)
+    raw_sleeve = 2 * c * stitch_per_cm
+    sleeve = nearest_multiple(raw_sleeve, CLUSTER_STITCHES)
+    raw_body_rows = b * row_per_cm
+    body_rows = nearest_multiple(raw_body_rows, ROW_REPEAT)
+    raw_sleeve_rows = sleeve_working * row_per_cm
+    sleeve_rows = nearest_multiple(raw_sleeve_rows, ROW_REPEAT)
 
     target_cm = (a - e) / 2
     if target_cm <= 0:
         raise ValueError('Neck opening is too wide for the calculated panel width')
-    end = min(front, down_multiple(target_cm * stitch_per_cm, CLUSTER_STITCHES))
+    raw_end = target_cm * stitch_per_cm
+    end = min(front, down_multiple(raw_end, CLUSTER_STITCHES))
 
     decrease_rows = int(d['decrease_rows'])
     if decrease_rows > body_rows:
@@ -96,14 +102,20 @@ def calculate(data):
         'back': {
             'pattern_stitches': back, 'foundation_chains': f'{back} + 2',
             'clusters': back // 6, 'rows': body_rows,
+            'raw_stitches': raw_back, 'raw_rows': raw_body_rows,
+            'stitch_rounding': 'nearest multiple of 6', 'row_rounding': 'nearest multiple of 5',
         },
         'front_each': {
             'pattern_stitches': front, 'foundation_chains': f'{front} + 2',
             'clusters': front // 6, 'rows': body_rows,
+            'raw_stitches': raw_front, 'raw_rows': raw_body_rows,
+            'stitch_rounding': 'down to multiple of 6', 'row_rounding': 'nearest multiple of 5',
         },
         'sleeve_each': {
             'pattern_stitches': sleeve, 'foundation_chains': f'{sleeve} + 2',
             'clusters': sleeve // 6, 'rows': sleeve_rows,
+            'raw_stitches': raw_sleeve, 'raw_rows': raw_sleeve_rows,
+            'stitch_rounding': 'nearest multiple of 6', 'row_rounding': 'nearest multiple of 5',
         },
         'neckline': {
             'start_stitches': front, 'end_stitches': end,
@@ -111,10 +123,11 @@ def calculate(data):
             'decrease_rows': decrease_rows,
             'start_row': body_rows - decrease_rows + 1,
             'per_row': schedule,
+            'raw_end_stitches': raw_end, 'end_rounding': 'down to multiple of 6',
         },
         'notes': [
-            'Rows are calculated directly from your blocked 18-stitch × 10-row gauge.',
-            'Panel rows are rounded to the nearest 5-row repeat.',
+            'Rows are calculated directly from your blocked 18-stitch × 10-row gauge, without stretch correction.',
+            'Panel rows are rounded to the nearest 5-row repeat. Verify the repeat against the written pattern.',
             'For any questions or if you get stuck, contact me on Instagram/TikTok @rozalealabel_crochet or by email at info@rozalealabel.com.',
         ],
     }

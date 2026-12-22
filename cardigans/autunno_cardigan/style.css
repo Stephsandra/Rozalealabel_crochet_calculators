@@ -259,3 +259,9 @@ footer { padding: 20px; color: var(--text); text-align: center; font-size: 13px;
   .card { padding: 20px; }
   .measure-grid { grid-template-columns: 1fr; }
 }
+.count .rounding-note {
+  display: block;
+  font-family: 'Old Standard TT', Georgia, serif;
+  font-size: 12px;
+  color:#6f1645
+}

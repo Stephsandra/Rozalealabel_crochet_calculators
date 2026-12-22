@@ -1,565 +1,159 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <img
-      src="../../images/branding/logo.jpeg"
-      alt="Rozalealabel crochet"
-      id="brand-logo"
-    >
-
   <title>Autunno Cardigan | Stitch Calculator</title>
-    <!-- Favicon -->
-  <link
-      rel="icon"
-      type="image/png"
-      href="./images/branding/logo_rose.png"
-  >
-
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
-
-  <!-- Python runtime -->
-  <script
-    defer
-    src="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js">
-  </script>
-
-  <!-- Calculator JavaScript -->
+  <script defer src="https://cdn.jsdelivr.net/pyodide/v0.29.3/full/pyodide.js"></script>
   <script defer src="app.js"></script>
 </head>
-
 <body>
   <div class="wrap">
+    <img src="../../images/branding/logo.jpeg" alt="Rozalealabel crochet" id="brand-logo">
 
-    <!-- ========================================
-         HEADER
-    ========================================= -->
-
-
-<header class="hero">
-
-  <div class="brand">
-
-    <img
-      src="../../images/branding/items_photos/autunno_cardigan.jpeg"
-      alt="Autunno cardigan"
-      id="logo"
-    >
-
-    <div class="brand-text">
-
-      <h1>
-        Autunno cardigan - Stitch calculator
-      </h1>
-
-    </div>
-
-  </div>
-
-</header>
-
-
+    <header class="hero">
+      <div class="brand">
+        <img src="../../images/branding/items_photos/autunno_cardigan.jpeg" alt="Autunno cardigan" id="logo">
+        <div class="brand-text"><h1>Autunno cardigan - Stitch calculator</h1></div>
+      </div>
+    </header>
 
     <main>
-
-      <!-- ========================================
-           INTRODUCTION & UNIT SELECTION
-      ========================================= -->
-
       <div class="topbar">
-
         <div>
           <h2>Let's find your fit</h2>
-
-          <p>
-            Enter your blocked gauge swatch and body measurements.
-            You can download your results for reference.
-          </p>
+          <p>Enter your blocked gauge swatch and body measurements. You can download your results for reference.</p>
         </div>
-
-        <div class="switch">
+        <div class="switch" aria-label="Measurement units">
           <span>Units</span>
-
-          <button
-            type="button"
-            id="cm"
-            class="active"
-            aria-pressed="true">
-            cm
-          </button>
-
-          <button
-            type="button"
-            id="inch"
-            aria-pressed="false">
-            in
-          </button>
+          <button type="button" id="cm" class="active" aria-pressed="true">cm</button>
+          <button type="button" id="inch" aria-pressed="false">in</button>
         </div>
-
       </div>
 
-      <!-- ========================================
-           MEASUREMENT FORM
-      ========================================= -->
-
       <form id="form">
-
-        <!-- SECTION 01: GAUGE SWATCH -->
-
+        <!-- 01: Blocked gauge -->
         <section class="card">
-
           <div class="section-title">
             <span class="badge">01</span>
-
             <div>
               <h3>Your gauge swatch</h3>
-
-              <p>
-                Block your swatch before measuring.
-                Swatch: 18 stitches (3 clusters) wide ×
-                15 rows (2 vertical cluster blocks) tall.
-              </p>
+              <p>Block your swatch before measuring. Measure 18 stitches (3 clusters) wide × 10 rows tall. Designer's blocked swatch: 10 cm wide × 8.2 cm tall. All counts use your swatch directly, with no garment adjustment.</p>
             </div>
           </div>
-
           <div class="fields">
-
-            <label>
-              Swatch width <span class="unit">cm</span>
-
-              <input
-                name="swatch_width"
-                type="number"
-                min="0.01"
-                step="any"
-                value="10"
-                required
-              >
+            <label>Swatch width <span class="unit">cm</span>
+              <input name="swatch_width" type="number" min="0.01" step="any" value="10" required>
             </label>
-
-            <label>
-              Swatch height <span class="unit">cm</span>
-
-              <input
-                name="swatch_height"
-                type="number"
-                min="0.01"
-                step="any"
-                value="10"
-                required
-              >
+            <label>Swatch height <span class="unit">cm</span>
+              <input name="swatch_height" type="number" min="0.01" step="any" value="8.2" required>
             </label>
-
           </div>
         </section>
 
-        <!-- SECTION 02: BODY MEASUREMENTS -->
-
+        <!-- 02: Body measurements -->
         <section class="card">
-
           <div class="section-title">
             <span class="badge">02</span>
-
             <div>
               <h3>Measurements</h3>
-
-              <p>
-                Enter raw measurements.
-                We calculate A–E and apply the ease on step 3.
-              </p>
+              <p>Enter raw measurements. We calculate A–E and apply the ease from step 3.</p>
             </div>
           </div>
-
           <div class="fields">
-
-            <!-- Measure A: Shoulders -->
-
-            <label>
-              Measure A: Shoulder circumference <span class="unit">cm</span>
-
-              <input
-                name="shoulders"
-                type="number"
-                min="0.01"
-                step="any"
-                value="96"
-                required
-              >
-
+            <label>Measure A: Shoulder circumference <span class="unit">cm</span>
+              <input name="shoulders" type="number" min="0.01" step="any" value="96" required>
               <small>Around the shoulders</small>
             </label>
-
-            <!-- Optional Chest Measurement -->
-
-            <label>
-              Measure A (optional): Chest circumference <span class="unit">cm</span>
+            <label>Measure A (optional): Chest circumference <span class="unit">cm</span>
               <em>optional</em>
-
-              <input
-                name="chest"
-                type="number"
-                min="0"
-                step="any"
-                value="0"
-              >
-
-              <small>
-                Used instead when chest  wider than shoulders
-              </small>
+              <input name="chest" type="number" min="0" step="any" value="0">
+              <small>Used instead when chest is wider than shoulders</small>
             </label>
-
-            <!-- Measure B: Cardigan Length -->
-
-            <label>
-              Measure B: Desired cardigan length <span class="unit">cm</span>
-
-              <input
-                name="cardigan_length"
-                type="number"
-                min="0.01"
-                step="any"
-                value="48"
-                required
-              >
-
-              <small>
-                Shoulder to hem, minus 9 cm
-              </small>
+            <label>Measure B: Desired cardigan length <span class="unit">cm</span>
+              <input name="cardigan_length" type="number" min="0.01" step="any" value="48" required>
+              <small>Shoulder to hem; the calculator subtracts 9 cm</small>
             </label>
-
-            <!-- Measure C: Upper Arm -->
-
-            <label>
-              Measure C: Upper arm circumference <span class="unit">cm</span>
-
-              <input
-                name="arm"
-                type="number"
-                min="0.01"
-                step="any"
-                value="24"
-                required
-              >
-
+            <label>Measure C: Upper arm circumference <span class="unit">cm</span>
+              <input name="arm" type="number" min="0.01" step="any" value="24" required>
               <small>Widest point of your arm</small>
             </label>
-
-            <!-- Measure D: Sleeve Length -->
-
-            <label>
-              Measure D: Underarm to wrist <span class="unit">cm</span>
-
-              <input
-                name="sleeve_length"
-                type="number"
-                min="0.01"
-                step="any"
-                value="50"
-                required
-              >
-
-              <small>
-                Optional sleeve shortening below
-              </small>
+            <label>Measure D: Underarm to wrist <span class="unit">cm</span>
+              <input name="sleeve_length" type="number" min="0.01" step="any" value="50" required>
+              <small>Optional sleeve shortening below</small>
             </label>
-
-            <!-- Measure E: Neckline -->
-
-            <label>
-              Neck circumference <span class="unit">cm</span>
-
-              <input
-                name="neck"
-                type="number"
-                min="0.01"
-                step="any"
-                value="33"
-                required
-              >
-
-              <small>
-                Add neckline ease below
-              </small>
+            <label>Measure E: Neck circumference <span class="unit">cm</span>
+              <input name="neck" type="number" min="0.01" step="any" value="33" required>
+              <small>Add neckline ease below</small>
             </label>
-
           </div>
         </section>
 
-        <!-- SECTION 03: FIT CUSTOMISATION -->
-
+        <!-- 03: Ease and shaping; no calibration panel inputs -->
         <section class="card">
-
           <div class="section-title">
             <span class="badge">03</span>
-
             <div>
               <h3>Make it yours</h3>
-
-              <p>
-                Adjust the ease and shaping to suit
-                your preferred fit.
-              </p>
+              <p>Adjust the ease and shaping to suit your preferred fit.</p>
             </div>
           </div>
-
           <div class="fields">
-
-            <!-- Body Ease -->
-
-            <label>
-              Body positive ease <span class="unit">cm</span>
-
-              <input
-                name="body_ease"
-                type="number"
-                min="0"
-                step="any"
-                value="6"
-              >
-
-              <small>
-                6cm for a relaxed fit, more for oversized, less for fitted.
-              </small>
+            <label>Body positive ease <span class="unit">cm</span>
+              <input name="body_ease" type="number" min="0" step="any" value="6">
+              <small>6 cm relaxed; more for oversized, less for fitted.</small>
             </label>
-
-            <!-- Sleeve Ease -->
-
-            <label>
-              Sleeve positive ease <span class="unit">cm</span>
-
-              <input
-                name="sleeve_ease"
-                type="number"
-                min="0"
-                step="any"
-                value="16"
-              >
-
-              <small>
-                15+ cm for a balloon sleeve, 6-8 cm for a classic sleeve.
-              </small>
+            <label>Sleeve positive ease <span class="unit">cm</span>
+              <input name="sleeve_ease" type="number" min="0" step="any" value="16">
+              <small>15+ cm balloon, 6–8 cm classic.</small>
             </label>
-
-            <!-- Neckline Ease -->
-
-            <label>
-              Neckline ease <span class="unit">cm</span>
-
-              <input
-                name="neck_ease"
-                type="number"
-                min="0"
-                step="any"
-                value="8"
-              >
-
-              <small>
-                Typically 4-8 cm. The higher the ease, the wider the neckline.
-              </small>
+            <label>Neckline ease <span class="unit">cm</span>
+              <input name="neck_ease" type="number" min="0" step="any" value="8">
+              <small>Typically 4–8 cm. More ease means a wider neckline.</small>
             </label>
-
-            <!-- Sleeve Length Adjustment -->
-
-            <label>
-              Sleeve length reduction for ribbing <span class="unit">cm</span>
-
-              <input
-                name="sleeve_adjust"
-                type="number"
-                min="0"
-                step="any"
-                value="0"
-              >
-
-              <small>
-                0 for a balloon sleeve, 4-6 cm for classic sleeve.
-                8 cm ribbing added separately.
-              </small>
+            <label>Sleeve length reduction for ribbing <span class="unit">cm</span>
+              <input name="sleeve_adjust" type="number" min="0" step="any" value="0">
+              <small>0 for balloon, 4–6 cm for classic. 8 cm ribbing added separately.</small>
             </label>
-
-            <!-- Body Stretch Adjustment -->           
-            <label>
-              Calibration panel rows
-
-              <input
-                name="panel_rows"
-                type="number"
-                min="1"
-                step="1"
-                value="50"
-                required
-              >
-
-              <small>
-                Number of rows in your measured finished panel.
-              </small>
+            <label>Neckline shaping rows
+              <input name="decrease_rows" type="number" min="1" step="1" value="15" required>
+              <small>Last 15 rows by default. More rows create a deeper neckline.</small>
             </label>
-
-            <label>
-              Calibration panel height <span class="unit">cm</span>
-
-              <input
-                name="panel_height"
-                type="number"
-                min="0.01"
-                step="any"
-                value="39"
-                required
-              >
-
-              <small>
-                Blocked height of the same finished panel.
-              </small>
-            </label>
-
-            <!-- Neckline Decrease Rows -->
-
-            <label>
-              Neckline shaping rows
-
-              <input
-                name="decrease_rows"
-                type="number"
-                min="1"
-                step="1"
-                value="15"
-                required
-              >
-
-              <small>
-                Last 15 rows (~ 9cm) by default. The more rows, the deeper the neckline.
-              </small>
-            </label>
-
           </div>
         </section>
 
-        <!-- ========================================
-             CALCULATE BUTTON
-        ========================================= -->
-
         <div class="actions">
-
-          <button
-            class="primary"
-            type="submit"
-            id="calculate">
-            Calculate my stitches ↗
-          </button>
-
-          <span
-            id="status"
-            role="status"
-            aria-live="polite">
-            Loading calculator…
-          </span>
-
+          <button class="primary" type="submit" id="calculate">Calculate my stitches ↗</button>
+          <span id="status" role="status" aria-live="polite">Loading calculator…</span>
         </div>
-
       </form>
 
-      <!-- ========================================
-           CALCULATION RESULTS
-      ========================================= -->
-
-      <section
-        id="results"
-        class="results"
-        hidden
-        aria-live="polite">
-
-        <!-- Results Header -->
-
+      <section id="results" class="results" hidden aria-live="polite">
         <div class="result-heading">
-
           <div>
-            <span class="eyebrow">
-              YOUR CUSTOM PATTERN NUMBERS
-            </span>
-
-            <h2>Ready, set, crochet 
-              <img
-                src="../../images/branding/logo_rose.png"
-                alt="Rozalealabel crochet flower"
-                id="brand-rose"
-                >
+            <span class="eyebrow">YOUR CUSTOM PATTERN NUMBERS</span>
+            <h2>Ready, set, crochet
+              <img src="../../images/branding/logo_rose.png" alt="Rozalealabel crochet flower" id="brand-rose">
             </h2>
           </div>
-
-          <button
-            type="button"
-            id="download"
-            class="secondary">
-            ↓ Download summary (.txt)
-          </button>
-
+          <button type="button" id="download" class="secondary">↓ Download summary (.txt)</button>
         </div>
-
-        <!-- Calculated Measurements A–E -->
-
-        <div
-          id="measurements"
-          class="measure-grid">
-        </div>
-
-        <!-- Stitch, Cluster & Row Counts -->
-
-        <div
-          id="counts"
-          class="count-grid">
-        </div>
-
-        <!-- Neckline Shaping Results -->
-
+        <div id="measurements" class="measure-grid"></div>
+        <div id="counts" class="count-grid"></div>
         <div class="card">
-
-          <h3>
-            Neckline shaping · each front panel
-          </h3>
-
+          <h3>Neckline shaping · each front panel</h3>
           <p id="neck-summary"></p>
-
-          <div
-            id="schedule"
-            class="schedule">
-          </div>
-
-          <p class="hint">
-            Row numbers refer to the full panel,
-            starting at the bottom.
-
-            Shape the neckline edge on each front panel.
-          </p>
-
+          <div id="schedule" class="schedule"></div>
+          <p class="hint">Row numbers refer to the full panel, starting at the bottom. Shape the neckline edge on each front panel.</p>
         </div>
-
-        <!-- Additional Pattern Notes -->
-
         <div class="card">
-
           <h3>Notes</h3>
-
           <ul id="notes"></ul>
-
         </div>
-
       </section>
-
     </main>
-
-    <!-- ========================================
-         FOOTER
-    ========================================= -->
-
-    <footer>
-      Thank you ♥ · Your measurements
-      are processed locally in your browser.
-    </footer>
-
+    <footer>Thank you ♥ · Your measurements are processed locally in your browser.</footer>
   </div>
 </body>
-
 </html>

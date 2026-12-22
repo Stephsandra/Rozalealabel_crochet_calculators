@@ -14,6 +14,8 @@ const lengths = [
 ];
 
 const format = value => Number(value.toFixed(2)).toString();
+const roundedFrom = (raw, count, rule) =>
+  `Rounded from ${format(raw)} to ${count} (${rule})`;
 const display = cm => {
   const value = unit === 'inch' ? cm / 2.54 : cm;
   return `${format(value)} ${unit === 'inch' ? 'in' : 'cm'}`;
@@ -154,7 +156,10 @@ function render(r) {
     <div class="count">
       <b>${title}</b>
       <strong>${count.foundation_chains} chains</strong>
-      <span>${count.pattern_stitches} pattern stitches · ${count.clusters} clusters · ${count.rows} rows</span>
+      <span>${count.pattern_stitches} stitches · ${count.clusters} clusters</span>
+      <span> class="rounding-note"> ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}</span>
+      <span>${count.rows} rows · ${count.rows/5} clusters</span>
+      <span> class="rounding-note"> ${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}</span>
     </div>
   `).join('');
 
@@ -162,7 +167,8 @@ function render(r) {
   document.querySelector('#neck-summary').textContent =
     `Start with ${n.start_stitches} stitches and finish with ${n.end_stitches} ` +
     `stitches (${n.end_clusters} clusters). Decrease ${n.total_decreases} ` +
-    `stitches over the final ${n.decrease_rows} rows, starting at panel row ${n.start_row}.`;
+    `stitches over the final ${n.decrease_rows} rows, starting at panel row ${n.start_row}. ` +
+    `${roundedFrom(n.raw_end_stitches, n.end_stitches, n.end_rounding)} ending stitches.`;
 
   document.querySelector('#schedule').innerHTML = n.per_row.map((value, index) => `
     <span>Row ${n.start_row + index}: ${value} decrease(s) - fpdc2tog/bpdc2tog ${value} time(s)</span>
@@ -203,12 +209,15 @@ document.querySelector('#download').addEventListener('click', () => {
       ['Each sleeve panel', r.sleeve_each]
     ].map(([label, count]) =>
       `${label}: ${count.foundation_chains} foundation chains; ` +
-      `${count.clusters} clusters; ${count.rows} rows`
+      `${count.clusters} clusters; ${count.rows} rows; ` +
+      `${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}; ` +
+      `${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}`
     ),
     '',
     `Neckline: ${n.start_stitches} to ${n.end_stitches} stitches; ` +
     `${n.end_clusters} ending clusters; ${n.total_decreases} total decreases; ` +
     `shape over ${n.decrease_rows} rows, starting row ${n.start_row}.`,
+    `Neckline ending stitches: ${roundedFrom(n.raw_end_stitches, n.end_stitches, n.end_rounding)}.`,
     ...n.per_row.map((value, index) =>
       `Body row ${n.start_row + index}: decrease ${value} stitch(es)`
     ),

@@ -1,5 +1,5 @@
 import unittest
-from calculator import calculate
+from cardigans.autunno_cardigan.calculator import calculate
 
 EXAMPLE = dict(
     swatch_width=10, swatch_height=8.5, shoulders=96, chest=0,
@@ -15,6 +15,8 @@ class TestCalculator(unittest.TestCase):
         self.assertEqual(result['front_each']['foundation_chains'], '42 + 2')
         self.assertEqual(result['sleeve_each']['foundation_chains'], '72 + 2')
         self.assertEqual(result['back']['rows'], 45)
+        self.assertAlmostEqual(result['back']['raw_rows'], 39 * 10 / 8.5)
+        self.assertAlmostEqual(result['back']['raw_stitches'], 51 * 18 / 10)
         self.assertEqual(result['sleeve_each']['rows'], 60)
         self.assertEqual(result['neckline']['end_clusters'], 4)
         self.assertEqual(sum(result['neckline']['per_row']), 18)
