@@ -157,9 +157,9 @@ function render(r) {
       <b>${title}</b>
       <strong>${count.foundation_chains} chains</strong>
       <span>${count.pattern_stitches} stitches · ${count.clusters} clusters</span>
-      <span> class="rounding-note"> ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}</span>
+      <span class="rounding-note"> ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}</span>
       <span>${count.rows} rows · ${count.rows/5} clusters</span>
-      <span> class="rounding-note"> ${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}</span>
+      <span class="rounding-note"> ${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}</span>
     </div>
   `).join('');
 
