@@ -58,6 +58,15 @@ h3 {
   margin: 0 auto 20px;
   background: var(--white);
 }
+#measures-image {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto 20px;
+  border-radius: 12px;
+}
 #brand-rose {
   display: inline-block;
   width: 50px;
