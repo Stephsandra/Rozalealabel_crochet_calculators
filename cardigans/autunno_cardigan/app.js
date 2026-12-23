@@ -130,15 +130,15 @@ result_json
 // --------------------------------------------------
 function render(r) {
   const cards = [
-    ['Back panel', r.back],
-    ['Each front panel', r.front_each],
-    ['Each sleeve panel', r.sleeve_each]
+    ['Main Body: Back panel', r.back],
+    ['Main Body: Front panel(s)', r.front_each],
+    ['Sleeve panel(s)', r.sleeve_each]
   ];
 
   document.querySelector('#counts').innerHTML = cards.map(([title, count]) => `
     <div class="count">
       <b>${title}</b>
-      <strong>${count.foundation_chains} chains</strong>
+      <strong>${count.foundation_chains} foundation double crochets</strong>
       <span class="count-detail">${count.pattern_stitches} stitches · ${count.rows} rows</span>
       <span class="count-detail">${count.clusters} x ${count.rows / 5} clusters</span>
       <span class="rounding-note">Stitches ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding).toLowerCase()}</span>
@@ -156,7 +156,7 @@ function render(r) {
   let remainingStitches = n.start_stitches;
     document.querySelector('#schedule').innerHTML = n.per_row.map((value, index) => {remainingStitches -= value;
       return `
-    <span>Row ${n.start_row + index}: ${value} decrease(s) ->  fpdc2tog/bpdc2tog last or first ${value*2} stitches.
+    <span><strong>Row ${n.start_row + index}:</strong> ${value} decrease(s) ->  fpdc2tog/bpdc2tog last or first ${value*2} stitches.
     <strong>${remainingStitches} stitches.</strong>
     </span>
   `}).join('');
@@ -194,7 +194,7 @@ document.querySelector('#download').addEventListener('click', () => {
       ['Main Body: Front panel(s)', r.front_each],
       ['Sleeve panel(s)', r.sleeve_each]
     ].map(([label, count]) =>
-      `${label}: ${count.foundation_chains} foundation chains; ` +
+      `${label}: ${count.foundation_chains} foundation double crochets; ` +
       `${count.clusters} clusters; ${count.rows} rows; ` +
       `${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}; ` +
       `${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}`
