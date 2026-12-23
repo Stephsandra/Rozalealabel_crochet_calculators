@@ -20,7 +20,7 @@ def down_multiple(value, multiple):
 def calculate(data):
     """Calculate panel counts using the visitor's blocked 18-stitch x 10-row swatch."""
     required = (
-        'swatch_width', 'swatch_height', 'shoulders', 'chest', 'body_ease',
+        'swatch_width', 'swatch_height', 'shoulders', 'body_ease',
         'cardigan_length', 'arm', 'sleeve_ease', 'sleeve_length',
         'sleeve_adjust', 'neck', 'neck_ease', 'decrease_rows',
     )
@@ -42,9 +42,8 @@ def calculate(data):
         raise ValueError('Neckline shaping rows must be a positive whole number')
 
     # Measurements A-E
-    use_chest = d['chest'] > d['shoulders']
-    reference = d['chest'] if use_chest else d['shoulders']
-    reference_name = 'chest' if use_chest else 'shoulders'
+    reference = d['shoulders']
+    reference_name = 'shoulders'
     a = (reference + d['body_ease']) / 2
     b = d['cardigan_length'] - 9
     c = (d['arm'] + d['sleeve_ease']) / 2
