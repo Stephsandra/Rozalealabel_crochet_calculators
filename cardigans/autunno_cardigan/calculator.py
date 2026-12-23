@@ -47,7 +47,9 @@ def calculate(data):
     a = (reference + d['body_ease']) / 2
     b = d['cardigan_length'] - 9
     c = (d['arm'] + d['sleeve_ease']) / 2
-    sleeve_working = d['sleeve_length'] - d['sleeve_adjust']
+    shoulder_extension = d['body_ease'] / 4
+    SLEEVE_RIBBING = 8
+    sleeve_working = (d['sleeve_length'] - shoulder_extension - SLEEVE_RIBBING) - d['sleeve_adjust']
     e = (d['neck'] + d['neck_ease']) / 2
 
     if min(a, b, c, sleeve_working, e) <= 0:

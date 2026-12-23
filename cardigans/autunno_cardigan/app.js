@@ -129,23 +129,6 @@ result_json
 // DISPLAY RESULTS
 // --------------------------------------------------
 function render(r) {
-  const descriptions = {
-    A: 'Cardigan width shoulder to shoulder',
-    B: 'Cardigan length (without ribbing)',
-    C: 'Sleeves half-width',
-    D: 'Sleeve length (without ribbing)',
-    E: 'Cardigan neck opening'
-  };
-
-  document.querySelector('#measurements').innerHTML =
-    ['A', 'B', 'C', 'D', 'E'].map(key => `
-      <div class="measure">
-        <span class="measure-label">Measure ${key}</span>
-        <strong>${display(r.measurements[key])}</strong>
-        <span class="measure-description">${descriptions[key]}</span>
-      </div>
-    `).join('');
-
   const cards = [
     ['Back panel', r.back],
     ['Each front panel', r.front_each],
