@@ -139,7 +139,7 @@ function render(r) {
     <div class="count">
       <b>${title}</b>
       <strong>${count.pattern_stitches} foundation double crochets</strong> 
-      (or ${count.foundation_chains} chains, double crochey across from the 3rd chain)
+      (or ${count.foundation_chains} chains, double crochet across from the 3rd chain)
       <span class="count-detail">${count.pattern_stitches} stitches · ${count.rows} rows</span>
       <span class="count-detail">${count.clusters} x ${count.rows / 5} clusters</span>
       <span class="rounding-note">Stitches ${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding).toLowerCase()}</span>
@@ -186,16 +186,13 @@ document.querySelector('#download').addEventListener('click', () => {
     `Units displayed: ${unit}`,
     `Gauge: 18 stitches x 10 rows across ${display(18 / r.gauge.stitches_per_cm)} x ${display(10 / r.gauge.rows_per_cm)}`,
     '',
-    ...['A', 'B', 'C', 'D', 'E'].map(key =>
-      `Measure ${key}: ${display(r.measurements[key])}`
-    ),
     '',
     ...[
       ['Main Body: Back panel', r.back],
       ['Main Body: Front panel(s)', r.front_each],
       ['Sleeve panel(s)', r.sleeve_each]
     ].map(([label, count]) =>
-      `${label}: ${count.pattern_stitches} foundation double crochets (or ${count.foundation_chains} chains, double crochey across from the 3rd chain); ` +
+      `${label}: ${count.pattern_stitches} foundation double crochets (or ${count.foundation_chains} chains, double crochet across from the 3rd chain); ` +
       `${count.clusters} clusters; ${count.rows} rows; ` +
       `${roundedFrom(count.raw_stitches, count.pattern_stitches, count.stitch_rounding)}; ` +
       `${roundedFrom(count.raw_rows, count.rows, count.row_rounding)}`
