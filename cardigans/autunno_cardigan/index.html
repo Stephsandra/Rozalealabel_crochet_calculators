@@ -19,12 +19,12 @@
         <p class="hero-description" >
           This calculator helps you determine the number of stitches 
           and rows needed for your Autunno cardigan based on your 
-          measurements. 
+          measurements and preferred fit. 
           
           You will need internet connectivity to use this calculator,
           but your data is processed locally within your browser.
           
-          You can also download your results for future reference.</p>
+          You can then download your results for future reference.</p>
       </div>
       </div>
     </header>
@@ -33,7 +33,7 @@
       <div class="topbar">
         <div>
           <h2>Let's find your fit</h2>
-          <p>Enter your blocked gauge swatch and body measurements. You can download your results for reference.</p>
+          <p>Enter your blocked gauge swatch and body measurements.</p>
         </div>
         <div class="switch" aria-label="Measurement units">
           <span>Units</span>
@@ -49,7 +49,7 @@
             <span class="badge">01</span>
             <div>
               <h3>Your gauge swatch</h3>
-              <p>Block your swatch before measuring. Measure 18 stitches (3 clusters) wide × 10 rows tall. Designer's blocked swatch: 10 cm wide × 8.2 cm tall. All counts use your swatch directly, with no garment adjustment.</p>
+              <p>Block your swatch before measuring. Measure 18 stitches (3 clusters) wide × 10 rows tall. My blocked swatch: 10 cm wide × 8 cm tall. All counts use your swatch directly</p>
             </div>
           </div>
           <div class="fields">
@@ -57,7 +57,7 @@
               <input name="swatch_width" type="number" min="0.01" step="any" value="10" required>
             </label>
             <label>Swatch height <span class="unit">cm</span>
-              <input name="swatch_height" type="number" min="0.01" step="any" value="8.2" required>
+              <input name="swatch_height" type="number" min="0.01" step="any" value="8" required>
             </label>
           </div>
         </section>
@@ -68,35 +68,30 @@
             <span class="badge">02</span>
             <div>
               <h3>Measurements</h3>
-              <p>Enter raw measurements with NO CALCULATIONS as per the instructions in the pattern. The calculator will calculate A–E accordingly, and apply the desired ease from step 3.</p>
+              <p>Enter raw measurements as per the instructions in the pattern. The calculator will calculate your stitch counts accordingly. You can then apply the desired ease on step 3.</p>
             </div>
             <img src="./measures_image.jpeg" alt="measures visual" id="measures-image">
           </div>
           <div class="fields">
-            <label>Measure A: Shoulder circumference <span class="unit">cm</span>
+            <label>Measure A: Shoulder or chest circumference <span class="unit">cm</span>
               <input name="shoulders" type="number" min="0.01" step="any" value="96" required>
-              <small>Around the shoulders</small>
+              <small>Around the shoulders or chest, whichever is larger</small>
             </label>
-            <label>Measure A (optional): Chest circumference <span class="unit">cm</span>
-              <em>optional</em>
-              <input name="chest" type="number" min="0" step="any" value="0">
-              <small>Used instead when chest is wider than shoulders</small>
-            </label>
-            <label>Measure B: Desired cardigan length <span class="unit">cm</span>
+            <label>Measure B: Final cardigan length <span class="unit">cm</span>
               <input name="cardigan_length" type="number" min="0.01" step="any" value="48" required>
-              <small>Shoulder to hem; the calculator subtracts 9 cm for the ribbing</small>
+              <small>Shoulder to hem; the calculator will subtract 9 cm for the waist ribbing</small>
             </label>
-            <label>Measure C: Upper arm circumference <span class="unit">cm</span>
+            <label>Measure C: Arm circumference <span class="unit">cm</span>
               <input name="arm" type="number" min="0.01" step="any" value="24" required>
-              <small>Widest point of your arm</small>
+              <small>Widest point of your arm circumference</small>
             </label>
-            <label>Measure D: Underarm to wrist <span class="unit">cm</span>
+            <label>Measure D: Arm length <span class="unit">cm</span>
               <input name="sleeve_length" type="number" min="0.01" step="any" value="48" required>
-              <small>Optional sleeve shortening below</small>
+              <small>Shoulder to wrist</small>
             </label>
             <label>Measure E: Neck circumference <span class="unit">cm</span>
               <input name="neck" type="number" min="0.01" step="any" value="33" required>
-              <small>Customise neckline ease and depthbelow</small>
+              <small>You can customise neckline ease and depth below</small>
             </label>
           </div>
         </section>
@@ -113,23 +108,23 @@
           <div class="fields">
             <label>Body positive ease <span class="unit">cm</span>
               <input name="body_ease" type="number" min="0" step="any" value="6">
-              <small>6 cm relaxed; more for oversized, less for fitted.</small>
+              <small>6 cm for a relaxed fit, 15-30cm for an oversized drop shoulder fit.</small>
             </label>
             <label>Sleeve positive ease <span class="unit">cm</span>
               <input name="sleeve_ease" type="number" min="0" step="any" value="16">
-              <small>15+ cm balloon, 6–8 cm classic.</small>
+              <small>16 cm balloon for a balloon sleeve, 6–8 cm for a classic sleeve</small>
             </label>
             <label>Neckline ease <span class="unit">cm</span>
               <input name="neck_ease" type="number" min="0" step="any" value="8">
-              <small>Typically 4–8 cm. More ease means a wider neckline.</small>
+              <small>Typically 4cm. More ease means a wider neckline</small>
             </label>
             <label>Sleeve length reduction for ribbing <span class="unit">cm</span>
               <input name="sleeve_adjust" type="number" min="0" step="any" value="0">
-              <small>0 for balloon, 4–6 cm for classic. 8 cm ribbing added separately.</small>
+              <small>0 for balloon, 4–6 cm for classic sleeve. 8 cm ribbing will be added separately.</small>
             </label>
             <label>Neckline shaping rows
               <input name="decrease_rows" type="number" min="1" step="1" value="15" required>
-              <small>Last 15 rows by default. More rows create a deeper neckline.</small>
+              <small>Last 15 rows by default for a ~9 cm neckline depth from the shoulder. More rows create a deeper neckline.</small>
             </label>
           </div>
         </section>
@@ -150,7 +145,6 @@
           </div>
           <button type="button" id="download" class="secondary">↓ Download summary (.txt)</button>
         </div>
-        <div id="measurements" class="measure-grid"></div>
         <div id="counts" class="count-grid"></div>
         <div class="card">
           <h3>Neckline shaping · each front panel</h3>

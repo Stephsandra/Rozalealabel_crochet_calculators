@@ -8,7 +8,7 @@ let unit = 'cm';
 
 // Only lengths are converted; decrease_rows is a count.
 const lengths = [
-  'swatch_width', 'swatch_height', 'shoulders', 'chest',
+  'swatch_width', 'swatch_height', 'shoulders',
   'body_ease', 'cardigan_length', 'arm', 'sleeve_ease',
   'sleeve_length', 'sleeve_adjust', 'neck', 'neck_ease'
 ];
