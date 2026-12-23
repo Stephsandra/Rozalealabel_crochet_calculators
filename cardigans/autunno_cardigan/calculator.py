@@ -47,10 +47,7 @@ def calculate(data):
     a = (reference + d['body_ease']) / 2
     b = d['cardigan_length'] - 9
     c = (d['arm'] + d['sleeve_ease']) / 2
-    if d['body_ease'] > 10:
-        shoulder_extension = d['body_ease'] / 4
-    else:
-        shoulder_extension = 0
+    shoulder_extension = d['body_ease'] / 4 if d['body_ease'] > 10 else 0
     SLEEVE_RIBBING = 8
     sleeve_working = d['sleeve_length'] - shoulder_extension - SLEEVE_RIBBING - d['sleeve_adjust'] + 2
     e = (d['neck'] + d['neck_ease']) / 2
