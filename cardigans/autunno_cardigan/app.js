@@ -153,9 +153,13 @@ function render(r) {
     `stitches over the final ${n.decrease_rows} rows, starting at panel row ${n.start_row}. ` +
     `${roundedFrom(n.raw_end_stitches, n.end_stitches, n.end_rounding)} ending stitches.`;
 
-  document.querySelector('#schedule').innerHTML = n.per_row.map((value, index) => `
-    <span>Row ${n.start_row + index}: ${value} decrease(s) - fpdc2tog/bpdc2tog last or first ${value*2} stitches</span>
-  `).join('');
+  let remainingStitches = n.start_stitches;
+    document.querySelector('#schedule').innerHTML = n.per_row.map((value, index) => {remainingStitches -= value;
+      return `
+    <span>Row ${n.start_row + index}: ${value} decrease(s) ->  fpdc2tog/bpdc2tog last or first ${value*2} stitches.
+    <strong>${remainingStitches} stitches.</strong>
+    </span>
+  `}).join('');
 
   // Notes are plain text, not HTML, so contact details cannot inject markup.
   const notes = document.querySelector('#notes');
@@ -186,9 +190,9 @@ document.querySelector('#download').addEventListener('click', () => {
     ),
     '',
     ...[
-      ['Back panel', r.back],
-      ['Each front panel', r.front_each],
-      ['Each sleeve panel', r.sleeve_each]
+      ['Main Body: Back panel', r.back],
+      ['Main Body: Front panel(s)', r.front_each],
+      ['Sleeve panel(s)', r.sleeve_each]
     ].map(([label, count]) =>
       `${label}: ${count.foundation_chains} foundation chains; ` +
       `${count.clusters} clusters; ${count.rows} rows; ` +
@@ -200,9 +204,12 @@ document.querySelector('#download').addEventListener('click', () => {
     `${n.end_clusters} ending clusters; ${n.total_decreases} total decreases; ` +
     `shape over ${n.decrease_rows} rows, starting row ${n.start_row}.`,
     `Neckline ending stitches: ${roundedFrom(n.raw_end_stitches, n.end_stitches, n.end_rounding)}.`,
-    ...n.per_row.map((value, index) =>
-      `Body row ${n.start_row + index}: decrease ${value} stitch(es)`
-    ),
+    ...n.per_row.map((value, index) => {
+      const totalDecreases = n.per_row.slice(0, index + 1).reduce((sum, decrease) => sum + decrease, 0);
+      const remaining = n.start_stitches - totalDecreases;
+
+      return `Body row ${n.start_row + index}: decrease ${value} stitch(es). ${remaining} stitches.`;
+}),
     '',
     'NOTES',
     ...r.notes,
