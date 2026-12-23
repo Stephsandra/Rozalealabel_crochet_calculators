@@ -5,6 +5,7 @@ SWATCH_STITCHES = 18
 SWATCH_ROWS = 10
 CLUSTER_STITCHES = 6
 ROW_REPEAT = 5
+SLEEVE_RIBBING = 8
 
 
 def nearest_multiple(value, multiple):
@@ -47,8 +48,7 @@ def calculate(data):
     a = (reference + d['body_ease']) / 2
     b = d['cardigan_length'] - 9
     c = (d['arm'] + d['sleeve_ease']) / 2
-    shoulder_extension = d['body_ease'] / 4 if d['body_ease'] > 10 else 0
-    SLEEVE_RIBBING = 8
+    shoulder_extension = d['body_ease'] / 4 if d['body_ease'] > 13 else 0
     sleeve_working = d['sleeve_length'] - shoulder_extension - SLEEVE_RIBBING - d['sleeve_adjust'] + 2
     e = (d['neck'] + d['neck_ease']) / 2
 
